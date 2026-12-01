@@ -5,7 +5,6 @@ import { Brain } from 'lucide-react';
 import CBTModules from '@/components/therapy/CBTModules';
 import CopingSkillsLibrary from '@/components/therapy/CopingSkillsLibrary';
 import ExposureTherapyTracker from '@/components/therapy/ExposureTherapyTracker';
-import ProgressPhotography from '@/components/photography/ProgressPhotography';
 
 const TherapeuticTools = () => {
   return (
@@ -21,7 +20,6 @@ const TherapeuticTools = () => {
           <CBTModules />
           <ExposureTherapyTracker />
           <CopingSkillsLibrary />
-          <ProgressPhotography />
         </div>
       </CardContent>
     </Card>

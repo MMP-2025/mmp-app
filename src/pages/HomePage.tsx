@@ -1,14 +1,11 @@
 import React from 'react';
 import { useUserPreferences } from '@/contexts/UserPreferencesContext';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import WellnessScore from '@/components/wellness/WellnessScore';
 import PersonalizedRecommendations from '@/components/home/PersonalizedRecommendations';
 import DailyQuestion from '@/components/home/DailyQuestion';
 import QuickAccess from '@/components/home/QuickAccess';
-import RemindersCheckIn from '@/components/home/RemindersCheckIn';
 import QuoteOfTheDay from '@/components/home/QuoteOfTheDay';
 import ProviderQuestionCard from '@/components/home/ProviderQuestionCard';
-import WellnessScoreConditional from '@/components/wellness/WellnessScoreConditional';
 import { ProgressTracker } from '@/components/progress/ProgressTracker';
 import { useProgressStats } from '@/hooks/useProgressStats';
 import { useAuth } from '@/contexts/AuthContext';
@@ -61,20 +58,15 @@ const HomePage = () => {
 
           <TabsContent value="overview" className="space-y-5">
             <StaggeredList baseDelay={150} increment={100} className="space-y-5">
-              <WellnessScoreConditional />
               <PersonalizedRecommendations recommendations={recommendations} />
               <DailyQuestion />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <QuickAccess />
-                <RemindersCheckIn />
-              </div>
+              <QuickAccess />
               <QuoteOfTheDay />
             </StaggeredList>
           </TabsContent>
 
           <TabsContent value="progress" className="space-y-6">
             <StaggeredList baseDelay={0} increment={100} className="space-y-6">
-              <WellnessScore />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <ProgressTracker title="Mood Tracking" stats={moodStats} unit="logs" />
                 <ProgressTracker title="Journal Entries" stats={journalStats} />

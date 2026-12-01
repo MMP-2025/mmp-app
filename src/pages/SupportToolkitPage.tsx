@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, Brain, Target, Heart, Camera, Loader2, Wrench } from 'lucide-react';
+import { BookOpen, Brain, Target, Heart, Loader2, Wrench } from 'lucide-react';
 
 import { useResourceData } from '@/hooks/useResourceData';
 import { useToolkitData } from '@/hooks/useToolkitData';
@@ -13,7 +13,6 @@ import ResourceCard from '@/components/support-toolkit/ResourceCard';
 import CBTModules from '@/components/therapy/CBTModules';
 import CopingSkillsLibrary from '@/components/therapy/CopingSkillsLibrary';
 import ExposureTherapyTracker from '@/components/therapy/ExposureTherapyTracker';
-import ProgressPhotography from '@/components/photography/ProgressPhotography';
 import HowToUse from '@/components/support-toolkit/HowToUse';
 
 // Map file_type to category and type
@@ -217,14 +216,6 @@ const SupportToolkitPage = () => {
             <CopingSkillsLibrary />
           </div>
 
-          {/* Progress Photography */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
-              <Camera className="h-5 w-5" />
-              Progress Photography
-            </h3>
-            <ProgressPhotography />
-          </div>
         </CardContent>
       </Card>
 

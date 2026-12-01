@@ -1,5 +1,5 @@
 import React from 'react';
-import { Book, Calendar, FileText, Home, Smile, Pencil, Bell, Phone, User, Users, Settings, Wrench, Brain } from 'lucide-react';
+import { FileText, Home, Smile, Pencil, Phone, User, Settings, Wrench, Brain } from 'lucide-react';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { Link, useLocation } from 'react-router-dom';
 import UserProfile from './UserProfile';
@@ -31,15 +31,9 @@ function AppSidebar() {
     { icon: Phone, label: 'Crisis Resources', path: '/crisis' },
   ];
 
-  const extraItems = [
-    { icon: Calendar, label: 'Planner', path: '/planner' },
-    { icon: Bell, label: 'Reminders', path: '/reminders' },
-  ];
-
   const accountItems = isGuest ? [] : [
     { icon: User, label: 'Profile', path: '/profile' },
     { icon: Wrench, label: 'Support Toolkit', path: '/support-toolkit' },
-    { icon: Users, label: 'Community', path: '/community' },
   ];
 
   const providerItems = isProvider ? [
@@ -84,36 +78,6 @@ function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        {extraItems.length > 0 && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-sidebar-foreground/60 text-xs uppercase tracking-wider">
-              Planning
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {extraItems.map(item => (
-                  <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton asChild>
-                      <Link
-                        to={item.path}
-                        onClick={() => { if (isMobile) setOpenMobile(false); }}
-                        className={`flex items-center gap-2.5 text-sidebar-foreground no-underline rounded-lg transition-colors ${
-                          location.pathname === item.path
-                            ? 'bg-sidebar-accent font-medium'
-                            : 'hover:bg-sidebar-accent/50'
-                        }`}
-                      >
-                        <item.icon className="h-4.5 w-4.5" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
 
         {accountItems.length > 0 && (
           <SidebarGroup>

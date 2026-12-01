@@ -49,11 +49,6 @@ const VoiceControl = () => {
       phrase: 'navigate journal',
       action: () => window.location.href = '/journal',
       description: 'Go to journal'
-    },
-    {
-      phrase: 'navigate community',
-      action: () => window.location.href = '/community',
-      description: 'Go to community'
     }
   ];
 

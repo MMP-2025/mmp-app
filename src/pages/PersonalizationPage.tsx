@@ -3,14 +3,12 @@ import React, { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, Trophy, Brain, Bell, Target, Mic } from 'lucide-react';
+import { ArrowLeft, Trophy, Brain, Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SidebarLayout } from '@/components/layout/SidebarLayout';
 import AchievementBadges from '@/components/gamification/AchievementBadges';
 import PersonalizedMeditation from '@/components/mindfulness/PersonalizedMeditation';
 import SmartNotifications from '@/components/notifications/SmartNotifications';
-import WellnessScore from '@/components/wellness/WellnessScore';
-import VoiceJournalEntries from '@/components/journal/VoiceJournalEntries';
 
 const PersonalizationPage = () => {
   const [currentTab, setCurrentTab] = useState('badges');
@@ -35,7 +33,7 @@ const PersonalizationPage = () => {
           </div>
           
           <Tabs value={currentTab} onValueChange={setCurrentTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="badges" className="flex items-center gap-2">
                 <Trophy className="h-4 w-4" />
                 Achievements
@@ -47,14 +45,6 @@ const PersonalizationPage = () => {
               <TabsTrigger value="notifications" className="flex items-center gap-2">
                 <Bell className="h-4 w-4" />
                 Smart Alerts
-              </TabsTrigger>
-              <TabsTrigger value="wellness" className="flex items-center gap-2">
-                <Target className="h-4 w-4" />
-                Wellness Score
-              </TabsTrigger>
-              <TabsTrigger value="voice" className="flex items-center gap-2">
-                <Mic className="h-4 w-4" />
-                Voice Journal
               </TabsTrigger>
             </TabsList>
 
@@ -70,13 +60,6 @@ const PersonalizationPage = () => {
               <SmartNotifications />
             </TabsContent>
 
-            <TabsContent value="wellness">
-              <WellnessScore />
-            </TabsContent>
-
-            <TabsContent value="voice">
-              <VoiceJournalEntries />
-            </TabsContent>
           </Tabs>
         </div>
       </SidebarLayout>

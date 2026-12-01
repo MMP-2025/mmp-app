@@ -26,8 +26,6 @@ import MoodTrackerPage from "./pages/MoodTrackerPage";
 import JournalPage from "./pages/JournalPage";
 import MindfulnessPage from "./pages/MindfulnessPage";
 import GratitudePage from "./pages/GratitudePage";
-import RemindersPage from "./pages/RemindersPage";
-import TimerPage from "./pages/TimerPage";
 import CrisisResourcesPage from "./pages/CrisisResourcesPage";
 import ProfilePage from "./pages/ProfilePage";
 import NotFound from "./pages/NotFound";
@@ -39,9 +37,7 @@ import TermsOfServicePage from "./pages/legal/TermsOfServicePage";
 
 // Route-level code splitting for heavy / lower-traffic pages.
 // Cuts ~40% off the initial bundle and defers recharts/dashboards.
-const PlannerPage = lazy(() => import("./pages/PlannerPage"));
 const SupportToolkitPage = lazy(() => import("./pages/SupportToolkitPage"));
-const CommunityPage = lazy(() => import("./pages/CommunityPage"));
 const ProviderDashboard = lazy(() => import("./pages/ProviderDashboard"));
 const PersonalizationPage = lazy(() => import("./pages/PersonalizationPage"));
 const ProviderPatientDetailPage = lazy(() => import("./pages/ProviderPatientDetailPage"));
@@ -87,11 +83,7 @@ const AuthenticatedApp = () => {
               <Route path="/journal" element={<PageWrapper><JournalPage /></PageWrapper>} />
               <Route path="/mindfulness" element={<PageWrapper><MindfulnessPage /></PageWrapper>} />
               <Route path="/gratitude" element={<PageWrapper><GratitudePage /></PageWrapper>} />
-              <Route path="/planner" element={<PlannerPage />} />
-              <Route path="/reminders" element={<PageWrapper><RemindersPage /></PageWrapper>} />
-              <Route path="/timer" element={<TimerPage />} />
               <Route path="/support-toolkit" element={<PageWrapper><SupportToolkitPage /></PageWrapper>} />
-              <Route path="/community" element={<PageWrapper><CommunityPage /></PageWrapper>} />
               {!isGuest ? (
                 <Route path="/profile" element={<PageWrapper><ProfilePage /></PageWrapper>} />
               ) : (
@@ -103,7 +95,6 @@ const AuthenticatedApp = () => {
                       "Save your preferences and settings",
                       "Track your progress over time",
                       "Personalized recommendations",
-                      "Custom reminders and goals",
                       "Data backup and synchronization"
                     ]}
                   />
