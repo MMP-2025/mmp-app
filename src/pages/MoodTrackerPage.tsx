@@ -32,18 +32,6 @@ const MoodTrackerPage = () => {
     moodNote,
     setMoodNote,
     selectedFactors,
-    sleepHours,
-    setSleepHours,
-    exerciseMinutes,
-    setExerciseMinutes,
-    cycleTracking,
-    setCycleTracking,
-    cycleDay,
-    setCycleDay,
-    weather,
-    setWeather,
-    location,
-    setLocation,
     resetForm,
     handleFactorToggle
   } = useMoodForm();
@@ -85,8 +73,6 @@ const MoodTrackerPage = () => {
       timestamp: Date.now(),
       date: new Date().toISOString().split('T')[0],
       factors: selectedFactors,
-      sleepHours: sleepHours[0],
-      exercise: exerciseMinutes[0] > 0
     };
 
     try {
@@ -126,18 +112,6 @@ const MoodTrackerPage = () => {
                 moodHistory={moodHistory}
                 moodFactors={moodFactors}
                 userBehavior={userBehavior}
-                sleepHours={sleepHours}
-                setSleepHours={setSleepHours}
-                exerciseMinutes={exerciseMinutes}
-                setExerciseMinutes={setExerciseMinutes}
-                cycleTracking={cycleTracking}
-                setCycleTracking={setCycleTracking}
-                cycleDay={cycleDay}
-                setCycleDay={setCycleDay}
-                weather={weather}
-                setWeather={setWeather}
-                location={location}
-                setLocation={setLocation}
                 onMoodSelection={handleMoodSelection}
                 onIntensityChange={setMoodIntensity}
                 onNoteChange={setMoodNote}

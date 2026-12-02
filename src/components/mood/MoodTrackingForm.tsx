@@ -9,8 +9,6 @@ import MoodCardSelector from './MoodCardSelector';
 import IntensitySlider from './IntensitySlider';
 import MoodNoteInput from './forms/MoodNoteInput';
 import MoodFactors from './MoodFactors';
-import HabitTrackers from './HabitTrackers';
-import EnvironmentTracker from './EnvironmentTracker';
 import { SuccessAnimation } from '@/components/common/SuccessAnimation';
 
 const HIGH_RISK_EMOTIONS = [
@@ -24,18 +22,6 @@ interface MoodTrackingFormProps {
   moodNote: string;
   selectedFactors: string[];
   moodFactors: string[];
-  sleepHours?: number[];
-  setSleepHours?: (hours: number[]) => void;
-  exerciseMinutes?: number[];
-  setExerciseMinutes?: (minutes: number[]) => void;
-  cycleTracking?: boolean;
-  setCycleTracking?: (enabled: boolean) => void;
-  cycleDay?: number[];
-  setCycleDay?: (day: number[]) => void;
-  weather?: string;
-  setWeather?: (weather: string) => void;
-  location?: string;
-  setLocation?: (location: string) => void;
   onMoodSelection: (mood: string) => void;
   onIntensityChange: (intensity: number[]) => void;
   onNoteChange: (note: string) => void;
@@ -49,18 +35,6 @@ const MoodTrackingForm: React.FC<MoodTrackingFormProps> = ({
   moodNote,
   selectedFactors,
   moodFactors,
-  sleepHours = [7],
-  setSleepHours = () => {},
-  exerciseMinutes = [30],
-  setExerciseMinutes = () => {},
-  cycleTracking = false,
-  setCycleTracking = () => {},
-  cycleDay = [1],
-  setCycleDay = () => {},
-  weather = '',
-  setWeather = () => {},
-  location = '',
-  setLocation = () => {},
   onMoodSelection,
   onIntensityChange,
   onNoteChange,
@@ -149,24 +123,6 @@ const MoodTrackingForm: React.FC<MoodTrackingFormProps> = ({
               </AlertDescription>
             </Alert>
           )}
-
-          <HabitTrackers
-            sleepHours={sleepHours}
-            setSleepHours={setSleepHours}
-            exerciseMinutes={exerciseMinutes}
-            setExerciseMinutes={setExerciseMinutes}
-            cycleTracking={cycleTracking}
-            setCycleTracking={setCycleTracking}
-            cycleDay={cycleDay}
-            setCycleDay={setCycleDay}
-          />
-
-          <EnvironmentTracker
-            weather={weather}
-            setWeather={setWeather}
-            location={location}
-            setLocation={setLocation}
-          />
           
           <Card className="p-6 bg-card">
             <Button 
