@@ -40,11 +40,6 @@ const RemindersCard: React.FC<RemindersCardProps> = ({ adaptiveReminders }) => {
           </div>
         ))}
       </div>
-      <Button asChild className="w-full mt-4" variant="outline">
-        <Link to="/reminders">
-          Manage All Reminders
-        </Link>
-      </Button>
     </Card>
   );
 };
