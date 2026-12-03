@@ -294,7 +294,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         // Sync role to user_roles table for RLS policies
-        const appRole = role === 'provider' ? 'provider' : role === 'patient' ? 'patient' : 'guest';
+        const appRole = 'patient' as const;
         const { error: roleError } = await supabase
           .from('user_roles')
           .insert([
