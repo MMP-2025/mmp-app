@@ -28,6 +28,7 @@ import MindfulnessPage from "./pages/MindfulnessPage";
 import GratitudePage from "./pages/GratitudePage";
 import CrisisResourcesPage from "./pages/CrisisResourcesPage";
 import ProfilePage from "./pages/ProfilePage";
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 import NotFound from "./pages/NotFound";
 import GuestUpgradePrompt from "./components/auth/GuestUpgradePrompt";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
@@ -111,6 +112,13 @@ const AuthenticatedApp = () => {
                 <ProtectedRoute requiredRole="provider">
                   <ProviderMfaGate>
                     <PageWrapper><ProviderPatientDetailPage /></PageWrapper>
+                  </ProviderMfaGate>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin" element={
+                <ProtectedRoute requiredRole="admin">
+                  <ProviderMfaGate>
+                    <AdminDashboard />
                   </ProviderMfaGate>
                 </ProtectedRoute>
               } />

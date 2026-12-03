@@ -67,14 +67,25 @@ Deno.serve(async (req) => {
     // Only provider accounts have enforced MFA — but the response is uniform
     // either way so the endpoint reveals nothing about the account.
     const { data: roles } = await admin.from('user_roles').select('role').eq('user_id', userId);
-    const isProvider = (roles ?? []).some((r: { role: string }) => r.role === 'provider');
+    // Privileged accounts (provider/admin) have enforced MFA. The target is
+    // always the caller's own JWT subject, never a request parameter.
+    const isPrivileged = (roles ?? []).some(
+      (r: { role: string }) => r.role === 'provider' || r.role === 'admin',
+    );
 
-    if (isProvider) {
+    if (isPrivileged) {
       const { data: factors, error: listErr } = await admin.auth.admin.mfa.listFactors({ userId });
       if (listErr) throw listErr;
       for (const f of factors?.factors ?? []) {
         await admin.auth.admin.mfa.deleteFactor({ userId, id: f.id });
       }
+      const { error: auditErr } = await admin.from('security_audit_log').insert({
+        actor_id: userId,
+        target_user_id: userId,
+        action: 'mfa_reset_via_email_otp',
+        metadata: { factors_removed: factors?.factors?.length ?? 0 },
+      });
+      if (auditErr) console.error('MFA reset audit insert failed', auditErr.message);
     }
 
     return json({ ok: true });

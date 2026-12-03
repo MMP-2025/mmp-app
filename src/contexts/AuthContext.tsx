@@ -11,6 +11,8 @@ interface User {
   name: string;
   email: string;
   role: UserRole;
+  /** Verified roles from user_roles (server-authoritative). */
+  roles: string[];
 }
 
 interface AuthContextType {
@@ -30,6 +32,7 @@ interface AuthContextType {
   isProvider: boolean;
   isPatient: boolean;
   isGuest: boolean;
+  isAdmin: boolean;
   loading: boolean;
   validateInvitation: (token: string, email: string) => Promise<{ valid: boolean; providerName?: string }>;
   sendPatientInvitation: (patientEmail: string, patientName: string) => Promise<void>;
@@ -133,13 +136,24 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setLoading(false);
         return;
       } else {
+        // Authorization comes from user_roles only. profiles.role is never
+        // trusted for privileged access; if roles cannot be read we fail
+        // closed to the unprivileged patient experience.
+        const { data: roleRows, error: rolesError } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', supabaseUser.id);
+        if (rolesError) console.error('Error fetching roles:', rolesError);
+        const roles = rolesError ? [] : (roleRows ?? []).map((r) => r.role as string);
+        const effectiveRole: UserRole = roles.includes('provider') ? 'provider' : 'patient';
         setUser({
           id: profile.id,
           name: profile.name,
           email: profile.email,
-          role: profile.role as UserRole
+          role: effectiveRole,
+          roles,
         });
-        identifyUser(profile.id, profile.role);
+        identifyUser(profile.id, effectiveRole);
         trackEvent('user_logged_in');
       }
 
@@ -229,8 +243,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   ) => {
     setLoading(true);
     try {
-      // If registering as a patient, validate the invitation token
-      if (role === 'patient') {
+      // Public sign-up is patient-only and invitation-only. Provider and
+      // admin roles are granted server-side by a verified administrator.
+      if (role !== 'patient') {
+        throw new Error('Only invited patients can create an account');
+      }
+      {
         if (!invitationToken) {
           throw new Error('Invitation token is required for patient registration');
         }
@@ -359,7 +377,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       id: 'guest-123',
       name: 'Guest User',
       email: '',
-      role: 'guest'
+      role: 'guest',
+      roles: [],
     };
     setUser(guestUser);
     try {
@@ -407,6 +426,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     isProvider: user?.role === 'provider',
     isPatient: user?.role === 'patient',
     isGuest: user?.role === 'guest',
+    isAdmin: !!user?.roles?.includes('admin'),
     loading,
     validateInvitation,
     sendPatientInvitation,

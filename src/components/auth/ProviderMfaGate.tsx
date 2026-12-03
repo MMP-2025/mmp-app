@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { ShieldCheck, ShieldAlert, KeyRound, Loader2 } from 'lucide-react';
 
-type Phase = 'loading' | 'ready' | 'enroll' | 'challenge' | 'recover';
+type Phase = 'loading' | 'ready' | 'enroll' | 'challenge' | 'recover' | 'error';
 
 interface EnrollData {
   factorId: string;
@@ -31,8 +31,10 @@ const ProviderMfaGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const evaluate = useCallback(async () => {
     setPhase('loading');
     try {
-      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      const { data: factorsData } = await supabase.auth.mfa.listFactors();
+      const { data: aalData, error: aalErr } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aalErr) throw aalErr;
+      const { data: factorsData, error: factorsErr } = await supabase.auth.mfa.listFactors();
+      if (factorsErr) throw factorsErr;
       const verified = factorsData?.totp?.find((f) => f.status === 'verified') ?? null;
 
       if (!verified) {
@@ -63,8 +65,9 @@ const ProviderMfaGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
       setChallengeFactorId(verified.id);
       setPhase('challenge');
     } catch (e: any) {
-      toast({ title: 'MFA check failed', description: e.message, variant: 'destructive' });
-      setPhase('challenge');
+      // Fail closed, and don't confuse "couldn't check" with "not set up".
+      console.error('MFA status check failed:', e);
+      setPhase('error');
     }
   }, [toast]);
 
@@ -175,6 +178,7 @@ const ProviderMfaGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <CardTitle className="flex items-center gap-2 text-foreground font-merriweather">
             {phase === 'enroll' && <><ShieldCheck className="h-5 w-5 text-primary" /> Set up two-factor auth</>}
             {phase === 'challenge' && <><KeyRound className="h-5 w-5 text-primary" /> Verify it's you</>}
+            {phase === 'error' && <><ShieldAlert className="h-5 w-5 text-destructive" /> Couldn't check two-factor auth</>}
             {phase === 'recover' && <><ShieldAlert className="h-5 w-5 text-destructive" /> Reset two-factor auth</>}
           </CardTitle>
         </CardHeader>
@@ -211,10 +215,20 @@ const ProviderMfaGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </>
           )}
 
+          {phase === 'error' && (
+            <>
+              <p className="text-sm text-muted-foreground">
+                We couldn't confirm your two-factor sign-in status, so access is paused. Check your connection and try again.
+              </p>
+              <Button onClick={evaluate} className="w-full rounded-xl h-11">Try again</Button>
+              <Button variant="ghost" onClick={logout} className="w-full">Sign out</Button>
+            </>
+          )}
+
           {phase === 'challenge' && (
             <>
               <p className="text-sm text-muted-foreground">
-                Enter the 6-digit code from your authenticator app to access the provider dashboard.
+                Enter the 6-digit code from your authenticator app to continue.
               </p>
               <div className="space-y-1.5">
                 <Label htmlFor="ch-code">Authentication code</Label>

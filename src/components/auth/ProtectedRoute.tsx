@@ -6,7 +6,7 @@ import { AlertTriangle } from 'lucide-react';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requiredRole?: UserRole;
+  requiredRole?: UserRole | 'admin';
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ 
@@ -17,7 +17,15 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   // Note: unauthenticated users never reach this component because
   // AppContent short-circuits to <LoginForm /> before any routes mount.
 
-  if (requiredRole && user?.role !== requiredRole) {
+  // Checks verified roles from user_roles (loaded in AuthContext). The
+  // database independently enforces role + AAL2 on every privileged read.
+  const allowed = !requiredRole
+    ? true
+    : requiredRole === 'guest'
+      ? user?.role === 'guest'
+      : !!user?.roles?.includes(requiredRole);
+
+  if (!allowed) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-destructive/10 p-4">
         <Card className="w-full max-w-md card-elevated">

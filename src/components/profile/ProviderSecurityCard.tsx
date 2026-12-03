@@ -26,6 +26,7 @@ import { Label } from '@/components/ui/label';
 const ProviderSecurityCard: React.FC = () => {
   const { user, logout } = useAuth();
   const [hasMfa, setHasMfa] = useState<boolean | null>(null);
+  const [mfaCheckFailed, setMfaCheckFailed] = useState(false);
   const [code, setCode] = useState('');
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -34,11 +35,13 @@ const ProviderSecurityCard: React.FC = () => {
   useEffect(() => {
     (async () => {
       try {
-        const { data } = await supabase.auth.mfa.listFactors();
+        const { data, error } = await supabase.auth.mfa.listFactors();
+        if (error) throw error;
         const verified = data?.totp?.some((f) => f.status === 'verified');
         setHasMfa(!!verified);
       } catch {
-        setHasMfa(false);
+        // Unknown status is not the same as "not set up".
+        setMfaCheckFailed(true);
       }
     })();
   }, []);
@@ -98,7 +101,11 @@ const ProviderSecurityCard: React.FC = () => {
             Provider accounts require an authenticator app. You'll be prompted for a 6-digit code on every sign-in.
           </p>
         </div>
-        {hasMfa === null ? (
+        {mfaCheckFailed ? (
+          <Badge variant="outline" className="gap-1">
+            <ShieldAlert className="h-3 w-3" /> Couldn't check status
+          </Badge>
+        ) : hasMfa === null ? (
           <Badge variant="outline">Checking…</Badge>
         ) : hasMfa ? (
           <Badge className="bg-mental-green text-foreground border-transparent gap-1">

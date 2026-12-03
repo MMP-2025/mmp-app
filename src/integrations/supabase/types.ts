@@ -1384,6 +1384,19 @@ export type Database = {
           updated_at: string
         }[]
       }
+      admin_list_security_audit: {
+        Args: { p_limit?: number }
+        Returns: {
+          action: string
+          actor_id: string
+          actor_name: string
+          created_at: string
+          id: string
+          metadata: Json
+          target_name: string
+          target_user_id: string
+        }[]
+      }
       admin_list_users: {
         Args: Record<PropertyKey, never>
         Returns: {
