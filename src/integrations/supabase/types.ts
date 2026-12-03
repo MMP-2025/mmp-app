@@ -1126,6 +1126,34 @@ export type Database = {
           },
         ]
       }
+      security_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          metadata: NonNullable<Json>
+          target_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          metadata?: NonNullable<Json>
+          target_user_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          metadata?: NonNullable<Json>
+          target_user_id?: string | null
+        }
+        Relationships: []
+      }
       toolkit_items: {
         Row: {
           category: string
@@ -1329,6 +1357,49 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: Json }
+      admin_list_invitations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          expires_at: string
+          id: string
+          patient_email: string
+          patient_name: string
+          provider_id: string
+          provider_name: string
+          status: string
+          used_at: string
+        }[]
+      }
+      admin_list_relationships: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          id: string
+          patient_id: string
+          patient_name: string
+          provider_id: string
+          provider_name: string
+          status: string
+          updated_at: string
+        }[]
+      }
+      admin_list_users: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          has_verified_mfa: boolean
+          id: string
+          name: string
+          roles: string[]
+        }[]
+      }
+      admin_security_status: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_set_role: {
+        Args: { p_grant: boolean; p_role: string; p_user_id: string }
+        Returns: Json
+      }
       end_provider_relationship: {
         Args: { p_relationship_id: string }
         Returns: Json
@@ -1376,6 +1447,7 @@ export type Database = {
         Args: { _patient_id: string; _provider_id: string }
         Returns: boolean
       }
+      is_verified_admin: { Args: { _user_id: string }; Returns: boolean }
       is_verified_provider: { Args: { _user_id: string }; Returns: boolean }
       mark_notification_read: {
         Args: { _notification_id: string }
