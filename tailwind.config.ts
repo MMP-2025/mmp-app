@@ -64,13 +64,17 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				mental: {
-					gray: 'rgb(var(--mental-gray))',
-					peach: 'rgb(var(--mental-peach))',
-					blue: 'rgb(var(--mental-blue))',
-					warm: 'rgb(var(--mental-warm))',
-					green: 'rgb(var(--mental-green))'
+					gray: 'hsl(var(--mental-gray))',
+					peach: 'hsl(var(--mental-peach))',
+					blue: 'hsl(var(--mental-blue))',
+					warm: 'hsl(var(--mental-warm))',
+					green: 'hsl(var(--mental-green))'
 				},
 				brand: {
+					mauve: 'hsl(var(--brand-mauve))',
+					rose: 'hsl(var(--brand-rose))',
+					'off-white': 'hsl(var(--brand-off-white))',
+					beige: 'hsl(var(--brand-beige))',
 					peach: 'hsl(var(--brand-peach))',
 					warm: 'hsl(var(--brand-warm))',
 					blue: 'hsl(var(--brand-blue))',
@@ -89,6 +93,9 @@ export default {
 					DEFAULT: 'hsl(var(--warm))',
 					dark: 'hsl(var(--warm-dark))'
 				},
+			},
+			textColor: {
+				primary: 'hsl(var(--primary-ink))',
 			},
 			fontFamily: {
 				sans: ['Sora', 'sans-serif'],

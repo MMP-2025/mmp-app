@@ -144,10 +144,10 @@ const LoginForm = () => {
 
   if (signupComplete) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-sage-light via-background to-background p-4">
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md card-hero border-border/50 animate-fade-in-up">
           <CardHeader className="text-center pt-10">
-            <div className="mx-auto mb-4 rounded-2xl bg-sage-light p-5 w-fit shadow-card">
+            <div className="mx-auto mb-4 rounded-lg bg-sage-light p-5 w-fit shadow-card">
               <MailCheck className="h-10 w-10 text-primary" />
             </div>
             <h1 className="font-merriweather text-2xl font-bold text-foreground">
@@ -163,7 +163,7 @@ const LoginForm = () => {
             </p>
             <Button
               variant="outline"
-              className="w-full rounded-xl"
+              className="w-full rounded-lg"
               onClick={() => {
                 setSignupComplete(null);
                 setValidatedInvitation(null);
@@ -181,10 +181,10 @@ const LoginForm = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-sage-light via-background to-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md card-hero border-border/50 animate-fade-in-up">
         <CardHeader className="text-center pb-2 pt-10">
-          <div className="mx-auto mb-4 rounded-2xl bg-gradient-to-br from-sage-light to-mental-peach p-6 w-fit shadow-card">
+          <div className="mx-auto mb-4 rounded-lg bg-accent p-6 w-fit shadow-card">
             <img src={logo} alt="Making Meaning Psychology" className="h-32 w-32" />
           </div>
           <h1 className="font-merriweather text-2xl font-bold text-foreground">
@@ -238,7 +238,7 @@ const LoginForm = () => {
                       We'll send you a link to set a new password.
                     </p>
                   </div>
-                  <Button type="submit" disabled={isLoading} className="w-full rounded-xl h-11">
+                  <Button type="submit" disabled={isLoading} className="w-full rounded-lg h-11">
                     {isLoading ? 'Sending…' : 'Send reset link'}
                   </Button>
                   <Button
@@ -292,7 +292,7 @@ const LoginForm = () => {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-11"
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg h-11"
                 >
                   {isLoading ? 'Signing in...' : 'Sign In'}
                 </Button>
@@ -319,7 +319,7 @@ const LoginForm = () => {
                   <button
                     type="button"
                     onClick={() => setSignupMode('code')}
-                    className="w-full text-left p-4 rounded-xl border border-border bg-background hover:bg-accent/30 transition-colors flex items-start gap-3"
+                    className="w-full text-left p-4 rounded-lg border border-border bg-background hover:bg-accent/30 transition-colors flex items-start gap-3"
                   >
                     <KeyRound className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                     <div>
@@ -332,7 +332,7 @@ const LoginForm = () => {
 
                   <a
                     href="mailto:admin@makingmeaningpsychology.com?subject=Consultation%20request"
-                    className="w-full text-left p-4 rounded-xl border border-border bg-background hover:bg-accent/30 transition-colors flex items-start gap-3 no-underline"
+                    className="w-full text-left p-4 rounded-lg border border-border bg-background hover:bg-accent/30 transition-colors flex items-start gap-3 no-underline"
                   >
                     <Mail className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                     <div>
@@ -455,7 +455,7 @@ const LoginForm = () => {
                 <Button
                   type="submit"
                   disabled={isLoading || !allConsentsChecked}
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-11"
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg h-11"
                 >
                   {isLoading ? 'Creating Account...' : 'Create Account'}
                 </Button>
@@ -476,7 +476,7 @@ const LoginForm = () => {
           <div className="space-y-2">
             <Button
               onClick={handleGuestAccess}
-              className="w-full rounded-xl h-11 bg-secondary text-secondary-foreground hover:bg-secondary/80"
+              className="w-full rounded-lg h-11 bg-secondary text-secondary-foreground hover:bg-secondary/80"
             >
               <Sparkles className="h-4 w-4 mr-2" /> Explore as Guest
             </Button>

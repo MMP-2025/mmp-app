@@ -92,7 +92,7 @@ const InvitationValidation: React.FC<InvitationValidationProps> = ({
         <CardTitle className="text-2xl text-center text-foreground">
           Patient Invitation
         </CardTitle>
-        <p className="text-center text-mental-peach">
+        <p className="text-center text-muted-foreground">
           Enter your invitation token to create an account
         </p>
       </CardHeader>
@@ -126,7 +126,7 @@ const InvitationValidation: React.FC<InvitationValidationProps> = ({
             <Button
               onClick={() => handleValidateInvitation()}
               disabled={isValidating || !token || !email.trim()}
-              className="w-full rounded-xl font-normal text-base bg-mental-peach text-mental-gray"
+              className="w-full rounded-lg font-medium text-base"
             >
               {isValidating ? 'Validating...' : 'Validate Invitation'}
             </Button>
@@ -137,7 +137,7 @@ const InvitationValidation: React.FC<InvitationValidationProps> = ({
           <div className="text-center space-y-4">
             {validationResult.valid ? (
               <div className="space-y-3">
-                <CheckCircle className="h-16 w-16 text-mental-green mx-auto" />
+                <CheckCircle className="h-16 w-16 text-primary mx-auto" />
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">
                     Invitation Validated

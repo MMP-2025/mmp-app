@@ -4,111 +4,115 @@
 
 @layer base {
   :root {
-    --background: 25 30% 91%;
-    --foreground: 0 0% 27%;
-    --card: 25 25% 95%;
-    --card-foreground: 0 0% 27%;
-    --popover: 25 20% 96%;
-    --popover-foreground: 0 0% 27%;
-    --primary: 22 42% 80%;
-    --primary-foreground: 0 0% 27%;
-    --secondary: 194 30% 78%;
-    --secondary-foreground: 0 0% 27%;
-    --muted: 25 15% 85%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 91 24% 68%;
-    --accent-foreground: 0 0% 27%;
-    --destructive: 0 65% 55%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 22 20% 82%;
-    --input: 25 20% 88%;
-    --ring: 194 30% 60%;
-    --radius: 0.75rem;
+    /* Making Meaning Psychology brand palette. */
+    --brand-mauve: 330.96774 13.41991% 54.70588%;
+    --brand-rose: 331.57895 11.80124% 68.43137%;
+    --brand-off-white: 30 27.27273% 95.68627%;
+    --brand-beige: 23.33333 19.14894% 81.56863%;
+    --background: var(--brand-off-white);
+    --foreground: 0 0% 26.66667%;
+    --card: 30 25% 98%;
+    --card-foreground: var(--foreground);
+    --popover: 30 25% 98%;
+    --popover-foreground: var(--foreground);
+    --primary: var(--brand-mauve);
+    --primary-foreground: 330 9.09091% 12.94118%;
+    --primary-ink: 330.90909 16.25616% 39.80392%;
+    --secondary: var(--brand-rose);
+    --secondary-foreground: var(--primary-foreground);
+    --muted: 24 20% 90%;
+    --muted-foreground: 0 0% 33.33333%;
+    --accent: 331 18% 90%;
+    --accent-foreground: var(--foreground);
+    --destructive: 0 52% 42%;
+    --destructive-foreground: 30 25% 98%;
+    --border: var(--brand-beige);
+    --input: var(--brand-beige);
+    --ring: var(--brand-mauve);
+    --radius: 0.5rem;
 
-    /* Brand palette — hex originals at 35% opacity on white */
-    --mental-peach: 253, 243, 241;
-    --mental-warm: 245, 227, 215;
-    --mental-blue: 229, 239, 242;
-    --mental-gray: 237, 235, 235;
-    --mental-green: 227, 234, 220;
+    /* Keep legacy names so existing screens inherit the brand without layout changes. */
+    --mental-peach: 331 18% 92%;
+    --mental-warm: var(--brand-beige);
+    --mental-blue: var(--brand-rose);
+    --mental-gray: 24 20% 90%;
+    --mental-green: 331 18% 88%;
+    --brand-peach: var(--brand-rose);
+    --brand-warm: var(--brand-beige);
+    --brand-blue: var(--brand-mauve);
+    --brand-gray: var(--brand-beige);
+    --brand-green: var(--brand-rose);
+    --sage: var(--brand-mauve);
+    --sage-light: 331 18% 92%;
+    --teal: var(--brand-mauve);
+    --teal-light: 331 18% 92%;
+    --warm: var(--brand-beige);
+    --warm-dark: var(--primary-ink);
+    --calm-blue: 331 18% 90%;
 
-    /* Full-strength brand colors for accents/borders */
-    --brand-peach: 10 82% 91%;
-    --brand-warm: 22 42% 80%;
-    --brand-blue: 194 30% 78%;
-    --brand-gray: 0 5% 79%;
-    --brand-green: 91 24% 68%;
-
-    /* Semantic tokens */
-    --sage: 91 24% 68%;
-    --sage-light: 91 24% 88%;
-    --teal: 194 30% 65%;
-    --teal-light: 194 30% 88%;
-    --warm: 22 42% 88%;
-    --warm-dark: 22 30% 55%;
-    --calm-blue: 194 25% 85%;
-
-    --sidebar-background: 25 20% 93%;
-    --sidebar-foreground: 0 0% 27%;
-    --sidebar-primary: 22 42% 80%;
-    --sidebar-primary-foreground: 0 0% 27%;
-    --sidebar-accent: 91 24% 88%;
-    --sidebar-accent-foreground: 0 0% 27%;
-    --sidebar-border: 22 20% 82%;
-    --sidebar-ring: 194 30% 60%;
+    --sidebar-background: 24 20% 93%;
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: 331 18% 87%;
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
   }
 
   .dark {
-    /* Warm sage-toned dark palette — keeps Making Meaning brand identity */
-    --background: 150 12% 8%;
-    --foreground: 30 15% 92%;
-    --card: 150 10% 12%;
-    --card-foreground: 30 15% 92%;
-    --popover: 150 10% 13%;
-    --popover-foreground: 30 15% 90%;
-    --primary: 22 45% 72%;
-    --primary-foreground: 150 12% 8%;
-    --secondary: 194 22% 38%;
-    --secondary-foreground: 30 15% 92%;
-    --muted: 150 8% 18%;
-    --muted-foreground: 30 10% 68%;
-    --accent: 91 22% 38%;
-    --accent-foreground: 30 15% 92%;
-    --destructive: 0 60% 55%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 150 8% 22%;
-    --input: 150 8% 20%;
-    --ring: 194 28% 55%;
+    /* Warm charcoal and muted rose retain the brand with readable evening contrast. */
+    --brand-mauve: 331 20% 70%;
+    --brand-rose: 331 16% 62%;
+    --brand-off-white: 330 8% 10%;
+    --brand-beige: 24 10% 28%;
+    --background: var(--brand-off-white);
+    --foreground: 30 20% 93%;
+    --card: 330 7% 14%;
+    --card-foreground: var(--foreground);
+    --popover: 330 7% 16%;
+    --popover-foreground: var(--foreground);
+    --primary: var(--brand-mauve);
+    --primary-foreground: 330 9% 13%;
+    --primary-ink: 331 25% 78%;
+    --secondary: var(--brand-rose);
+    --secondary-foreground: var(--primary-foreground);
+    --muted: 330 6% 20%;
+    --muted-foreground: 30 12% 74%;
+    --accent: 331 12% 25%;
+    --accent-foreground: var(--foreground);
+    --destructive: 0 50% 65%;
+    --destructive-foreground: 330 9% 13%;
+    --border: var(--brand-beige);
+    --input: 330 8% 34%;
+    --ring: var(--brand-mauve);
 
-    /* Warmer sage-toned brand surfaces in dark mode */
-    --mental-peach: 48, 40, 36;
-    --mental-warm: 52, 44, 38;
-    --mental-blue: 36, 46, 48;
-    --mental-gray: 42, 44, 42;
-    --mental-green: 40, 46, 38;
+    --mental-peach: 331 12% 23%;
+    --mental-warm: 24 10% 24%;
+    --mental-blue: 331 14% 30%;
+    --mental-gray: 330 6% 20%;
+    --mental-green: 331 12% 26%;
+    --brand-peach: var(--brand-rose);
+    --brand-warm: var(--brand-beige);
+    --brand-blue: var(--brand-mauve);
+    --brand-gray: var(--brand-beige);
+    --brand-green: var(--brand-rose);
+    --sage: var(--brand-mauve);
+    --sage-light: 331 12% 23%;
+    --teal: var(--brand-mauve);
+    --teal-light: 331 12% 23%;
+    --warm: 24 10% 24%;
+    --warm-dark: var(--primary-ink);
+    --calm-blue: 331 12% 25%;
 
-    --brand-peach: 10 35% 28%;
-    --brand-warm: 22 32% 32%;
-    --brand-blue: 194 22% 32%;
-    --brand-gray: 150 6% 30%;
-    --brand-green: 91 18% 30%;
-
-    --sage: 91 22% 45%;
-    --sage-light: 91 18% 22%;
-    --teal: 194 22% 45%;
-    --teal-light: 194 18% 22%;
-    --warm: 22 18% 22%;
-    --warm-dark: 22 25% 60%;
-    --calm-blue: 194 18% 24%;
-
-    --sidebar-background: 150 12% 10%;
-    --sidebar-foreground: 30 15% 90%;
-    --sidebar-primary: 22 45% 72%;
-    --sidebar-primary-foreground: 150 12% 8%;
-    --sidebar-accent: 91 18% 22%;
-    --sidebar-accent-foreground: 30 15% 90%;
-    --sidebar-border: 150 8% 22%;
-    --sidebar-ring: 194 28% 55%;
+    --sidebar-background: 330 7% 12%;
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: 331 12% 25%;
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
   }
 
   html {
@@ -123,7 +127,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Merriweather', serif;
     color: hsl(var(--foreground));
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   h1 { font-size: 1.625rem; line-height: 1.2; font-weight: 700; }
   h2 { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; }
@@ -230,16 +234,16 @@
 }
 
 @layer utilities {
-  .bg-mental-gray { background-color: rgb(var(--mental-gray)); }
-  .bg-mental-peach { background-color: rgb(var(--mental-peach)); }
-  .bg-mental-blue { background-color: rgb(var(--mental-blue)); }
-  .bg-mental-warm { background-color: rgb(var(--mental-warm)); }
-  .bg-mental-green { background-color: rgb(var(--mental-green)); }
-  .text-mental-gray { color: rgb(var(--mental-gray)); }
-  .text-mental-peach { color: rgb(var(--mental-peach)); }
-  .text-mental-blue { color: rgb(var(--mental-blue)); }
-  .text-mental-warm { color: rgb(var(--mental-warm)); }
-  .text-mental-green { color: rgb(var(--mental-green)); }
+  .bg-mental-gray { background-color: hsl(var(--mental-gray)); }
+  .bg-mental-peach { background-color: hsl(var(--mental-peach)); }
+  .bg-mental-blue { background-color: hsl(var(--mental-blue)); }
+  .bg-mental-warm { background-color: hsl(var(--mental-warm)); }
+  .bg-mental-green { background-color: hsl(var(--mental-green)); }
+  .text-mental-gray { color: hsl(var(--mental-gray)); }
+  .text-mental-peach { color: hsl(var(--mental-peach)); }
+  .text-mental-blue { color: hsl(var(--mental-blue)); }
+  .text-mental-warm { color: hsl(var(--mental-warm)); }
+  .text-mental-green { color: hsl(var(--mental-green)); }
   .text-destructive { color: hsl(var(--destructive)); }
 
   .bg-sage { background-color: hsl(var(--sage)); }
