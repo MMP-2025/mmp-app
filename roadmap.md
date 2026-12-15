@@ -11,3 +11,9 @@
 - [x] Apply mauve, dusty rose, off-white and beige through shared design tokens.
 - [x] Retain existing typefaces and layouts; refine shared cards and authentication styling.
 - [x] Verify light/dark themes and guest navigation at desktop/mobile sizes (signed-in provider/admin screens not exercised).
+
+# Provider check-in fix
+
+- [x] Base answered state on patient replies, not read status; handle save failures on both reply paths.
+- [x] Keep provider reads audited; add visible load failures and manual refresh.
+- [ ] Run focused automated tests and preview checks without signed-in accounts.

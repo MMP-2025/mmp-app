@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MessageSquareReply, Loader2, User } from 'lucide-react';
@@ -17,32 +19,21 @@ interface NotificationResponse {
 }
 
 const NotificationResponseViewer: React.FC = () => {
-  const [responses, setResponses] = useState<NotificationResponse[]>([]);
-  const [loading, setLoading] = useState(true);
   const { user } = useAuth();
   const { patients } = useProviderPatients();
   const labels = useMemo(() => computePatientLabels(patients), [patients]);
-
-  useEffect(() => {
-    if (!user) return;
-    fetchResponses();
-  }, [user]);
-
-  const fetchResponses = async () => {
-    try {
+  const { data: responses = [], isPending: loading, isError, isFetching, refetch } = useQuery({
+    queryKey: ['provider-check-in-responses', user?.id],
+    enabled: !!user,
+    queryFn: async () => {
       const { data, error } = await (supabase.rpc as any)(
-        'get_my_notification_responses',
-        { p_limit: 50 }
+        'get_my_notification_responses', { p_limit: 50 }
       );
-
       if (error) throw error;
-      setResponses((data || []) as unknown as NotificationResponse[]);
-    } catch (error) {
-      console.error('Error fetching responses:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+      return (data || []) as NotificationResponse[];
+    },
+    retry: false,
+  });
 
   const getPatientLabel = (patientId: string) =>
     `Patient ${labels[patientId] || '—'}`;
@@ -66,7 +57,12 @@ const NotificationResponseViewer: React.FC = () => {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {responses.length === 0 ? (
+        <Button variant="outline" size="sm" className="mb-3" disabled={isFetching} onClick={() => refetch()}>
+          Refresh responses
+        </Button>
+        {isError ? (
+          <p className="text-sm text-destructive">Could not load patient responses. Please refresh to try again.</p>
+        ) : responses.length === 0 ? (
           <div className="text-center py-6 text-muted-foreground">
             <MessageSquareReply className="h-10 w-10 mx-auto mb-2 opacity-20" />
             <p className="text-sm">No responses yet.</p>

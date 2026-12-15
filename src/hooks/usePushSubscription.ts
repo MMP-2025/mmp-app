@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { useQueryClient } from '@tanstack/react-query';
+import { saveCheckInResponse } from '@/lib/check-in-response';
 
 let cachedVapidKey: string | null = null;
 
@@ -17,7 +19,8 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
 }
 
 export function usePushSubscription() {
-  const { user } = useAuth();
+  const { user, isGuest } = useAuth();
+  const queryClient = useQueryClient();
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isSupported, setIsSupported] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
@@ -35,27 +38,25 @@ export function usePushSubscription() {
 
   // Listen for notification responses from the service worker
   useEffect(() => {
-    if (!('serviceWorker' in navigator) || !user) return;
+    if (!('serviceWorker' in navigator) || !user || isGuest) return;
 
     const handleMessage = async (event: MessageEvent) => {
       if (event.data?.type === 'NOTIFICATION_RESPONSE') {
         const { notificationId, response } = event.data;
         try {
-          await supabase.from('notification_responses').insert({
-            notification_id: notificationId,
-            patient_id: user.id,
-            response: response,
-          });
+          await saveCheckInResponse(user.id, notificationId, response);
+          void queryClient.invalidateQueries({ queryKey: ['patient-check-in-responses', user.id] });
           toast.success('Response recorded!');
         } catch (error) {
           console.error('Error recording notification response:', error);
+          toast.error('Could not save your response. Open the check-in in the app and try again.');
         }
       }
     };
 
     navigator.serviceWorker.addEventListener('message', handleMessage);
     return () => navigator.serviceWorker.removeEventListener('message', handleMessage);
-  }, [user]);
+  }, [user, isGuest, queryClient]);
 
   const checkExistingSubscription = useCallback(async () => {
     if (!user) return;

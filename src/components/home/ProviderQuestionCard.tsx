@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { saveCheckInResponse } from '@/lib/check-in-response';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, CheckCircle, Clock } from 'lucide-react';
@@ -12,14 +14,30 @@ const ProviderQuestionCard: React.FC = () => {
   const { user, isGuest } = useAuth();
   const { toast } = useToast();
 
-  // Get the latest unanswered notification with action options
-  const pendingQuestion = notifications.find(
-    n => n.status === 'sent' && (n.action_option_1 || n.action_option_2)
-  );
-
-  const latestQuestion = pendingQuestion || notifications.find(
-    n => (n.action_option_1 || n.action_option_2)
-  );
+  const queryClient = useQueryClient();
+  const submitting = useRef(false);
+  const [saving, setSaving] = useState(false);
+  const notificationIds = notifications.map(n => n.id);
+  const responseKey = ['patient-check-in-responses', user?.id, notificationIds];
+  const responses = useQuery({
+    queryKey: responseKey,
+    enabled: !!user && !isGuest && notificationIds.length > 0,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('notification_responses')
+        .select('notification_id, response')
+        .eq('patient_id', user.id)
+        .in('notification_id', notificationIds);
+      if (error) throw error;
+      return data || [];
+    },
+    retry: false,
+  });
+  const answeredIds = new Set((responses.data || []).map(r => r.notification_id));
+  // Read status is independent of whether this patient saved a reply.
+  const latestQuestion = notifications.find(
+    n => (n.action_option_1 || n.action_option_2) && !answeredIds.has(n.id)
+  ) || notifications.find(n => n.action_option_1 || n.action_option_2);
 
   const handleResponse = async (notificationId: string, response: string) => {
     if (isGuest || !user) {
@@ -30,14 +48,17 @@ const ProviderQuestionCard: React.FC = () => {
       return;
     }
 
+    if (submitting.current || answeredIds.has(notificationId)) return;
+    submitting.current = true;
+    setSaving(true);
     try {
-      await supabase.from('notification_responses').insert([{
-        notification_id: notificationId,
-        patient_id: user.id,
-        response,
-      }]);
+      await saveCheckInResponse(user.id, notificationId, response);
+      queryClient.setQueryData(responseKey, (previous: { notification_id: string; response: string }[] = []) =>
+        [...previous, { notification_id: notificationId, response }]
+      );
       
       await markAsRead(notificationId);
+      void queryClient.invalidateQueries({ queryKey: ['patient-check-in-responses', user.id] });
       
       toast({
         title: "Response sent",
@@ -50,10 +71,13 @@ const ProviderQuestionCard: React.FC = () => {
         description: "Could not send response. Please try again.",
         variant: "destructive",
       });
+    } finally {
+      submitting.current = false;
+      setSaving(false);
     }
   };
 
-  if (loading) {
+  if (loading || (notificationIds.length > 0 && !isGuest && responses.isPending)) {
     return (
       <Card className="p-6 bg-gradient-to-br from-sage-light to-teal-light border-border/50 animate-pulse">
         <div className="h-20" />
@@ -81,7 +105,7 @@ const ProviderQuestionCard: React.FC = () => {
     );
   }
 
-  const isAnswered = latestQuestion.status === 'read';
+  const isAnswered = answeredIds.has(latestQuestion.id);
 
   return (
     <Card className="p-6 bg-gradient-to-br from-sage-light to-teal-light border-border/50 card-hero relative overflow-hidden">
@@ -116,10 +140,18 @@ const ProviderQuestionCard: React.FC = () => {
         </div>
       </div>
 
-      {!isAnswered && (latestQuestion.action_option_1 || latestQuestion.action_option_2) && (
+      {responses.isError && (
+        <div className="ml-12 text-sm text-destructive">
+          <p>Could not check your saved response. Please try again before responding.</p>
+          <Button variant="outline" size="sm" onClick={() => responses.refetch()}>Try again</Button>
+        </div>
+      )}
+
+      {!isAnswered && !responses.isError && (latestQuestion.action_option_1 || latestQuestion.action_option_2) && (
         <div className="flex gap-3 ml-12">
           {latestQuestion.action_option_1 && (
             <Button
+              disabled={saving}
               onClick={() => handleResponse(latestQuestion.id, latestQuestion.action_option_1!)}
               className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl"
               size="sm"
@@ -129,6 +161,7 @@ const ProviderQuestionCard: React.FC = () => {
           )}
           {latestQuestion.action_option_2 && (
             <Button
+              disabled={saving}
               onClick={() => handleResponse(latestQuestion.id, latestQuestion.action_option_2!)}
               variant="outline"
               className="flex-1 rounded-xl"
