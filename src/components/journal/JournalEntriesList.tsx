@@ -20,10 +20,12 @@ interface JournalEntry {
 interface JournalEntriesListProps {
   journalEntries: JournalEntry[];
   onShareEntry?: (entryId: string) => Promise<void>;
+  onUnshareEntry?: (entryId: string) => Promise<void>;
 }
 
-const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries, onShareEntry }) => {
+const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries, onShareEntry, onUnshareEntry }) => {
   const [pendingShareId, setPendingShareId] = React.useState<string | null>(null);
+  const [pendingUnshareId, setPendingUnshareId] = React.useState<string | null>(null);
   const [isSharing, setIsSharing] = React.useState(false);
   const { showSuccess, showWarning } = useToastService();
 
@@ -49,6 +51,20 @@ const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries,
       setPendingShareId(null);
     } catch (err: any) {
       showWarning(err?.message || 'Could not share entry. Please try again.');
+    } finally {
+      setIsSharing(false);
+    }
+  };
+
+  const handleConfirmUnshare = async () => {
+    if (!pendingUnshareId || !onUnshareEntry) return;
+    setIsSharing(true);
+    try {
+      await onUnshareEntry(pendingUnshareId);
+      showSuccess('Journal entry is private again');
+      setPendingUnshareId(null);
+    } catch (err: any) {
+      showWarning(err?.message || 'Could not unshare entry. Please try again.');
     } finally {
       setIsSharing(false);
     }
@@ -98,7 +114,7 @@ const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries,
               
               <p className="whitespace-pre-wrap text-sm text-foreground/80 leading-relaxed">{entry.content}</p>
 
-              {onShareEntry && (
+              {(onShareEntry || onUnshareEntry) && (
                 <div className="mt-3 pt-3 border-t border-border flex items-center justify-between gap-2">
                   {entry.sharedWithProvider ? (
                     <div className="flex items-center gap-1.5 text-xs text-primary">
@@ -111,7 +127,7 @@ const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries,
                   ) : (
                     <span className="text-xs text-muted-foreground">Private to you</span>
                   )}
-                  {!entry.sharedWithProvider && (
+                  {!entry.sharedWithProvider && onShareEntry && (
                     <Button
                       variant="outline"
                       size="sm"
@@ -120,6 +136,16 @@ const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries,
                     >
                       <Share2 className="h-3.5 w-3.5 mr-1.5" />
                       Share with Therapist
+                    </Button>
+                  )}
+                  {entry.sharedWithProvider && onUnshareEntry && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setPendingUnshareId(entry.id)}
+                      className="text-xs"
+                    >
+                      Unshare
                     </Button>
                   )}
                 </div>
@@ -134,6 +160,13 @@ const JournalEntriesList: React.FC<JournalEntriesListProps> = ({ journalEntries,
         onOpenChange={(open) => !open && setPendingShareId(null)}
         onConfirm={handleConfirmShare}
         isSharing={isSharing}
+      />
+      <ShareJournalDialog
+        open={!!pendingUnshareId}
+        onOpenChange={(open) => !open && setPendingUnshareId(null)}
+        onConfirm={handleConfirmUnshare}
+        isSharing={isSharing}
+        unshare
       />
     </Card>
   );

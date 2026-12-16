@@ -106,7 +106,11 @@ const JournalPage = () => {
         </div>
         
         <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
-          <JournalEntriesList journalEntries={journalEntries} onShareEntry={shareJournalEntry} />
+          <JournalEntriesList
+            journalEntries={journalEntries}
+            onShareEntry={shareJournalEntry}
+            onUnshareEntry={unshareJournalEntry}
+          />
         </div>
         
         <GuestSavePrompt 
