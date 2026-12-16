@@ -125,10 +125,33 @@ export const useJournalEntries = () => {
     );
   }, [user]);
 
+  const unshareJournalEntry = useCallback(async (entryId: string) => {
+    if (!user) throw new Error('You must be logged in to unshare journal entries');
+
+    const { error } = await supabase
+      .from('journal_entries')
+      .update({ shared_with_provider: false } as any)
+      .eq('id', entryId)
+      .eq('user_id', user.id)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    setJournalEntries(prev =>
+      prev.map(e =>
+        e.id === entryId
+          ? { ...e, sharedWithProvider: false, sharedAt: undefined }
+          : e
+      )
+    );
+  }, [user]);
+
   return {
     journalEntries,
     loading,
     saveJournalEntry,
     shareJournalEntry,
+    unshareJournalEntry,
   };
 };

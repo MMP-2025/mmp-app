@@ -14,12 +14,19 @@ export function useSharedPatientJournal(patientId: string | undefined) {
   const [entries, setEntries] = useState<SharedJournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    if (!patientId) return;
+    if (!patientId) {
+      setEntries([]);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true);
+      setError(null);
       const { data, error } = await (supabase.rpc as any)(
         'get_shared_patient_journal',
         { p_patient_id: patientId }
@@ -46,7 +53,7 @@ export function useSharedPatientJournal(patientId: string | undefined) {
     return () => {
       cancelled = true;
     };
-  }, [patientId]);
+  }, [patientId, retryCount]);
 
-  return { entries, loading, error };
+  return { entries, loading, error, retry: () => setRetryCount(count => count + 1) };
 }

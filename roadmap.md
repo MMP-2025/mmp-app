@@ -18,3 +18,9 @@
 - [x] Keep provider reads audited; add visible load failures and manual refresh.
 - [x] Run seven focused automated tests, typecheck, build check, and signed-out preview check.
 - [ ] Verify the complete patient-to-provider flow with signed-in disposable accounts (requires test sessions).
+
+# Journal sharing fix
+
+- [ ] Show provider shared-journal retrieval failures and support retry through the existing audited function.
+- [ ] Allow patients to share and unshare individual entries using the approved narrow trigger-function change.
+- [ ] Run focused journal-sharing tests and report signed-in limitations.

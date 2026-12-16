@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
 import { PageTransition } from '@/components/ui/animated';
 import { useProviderPatients } from '@/hooks/useProviderPatients';
@@ -30,7 +31,7 @@ const ProviderPatientDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { patients, loading: patientsLoading } = useProviderPatients();
   const labels = useMemo(() => computePatientLabels(patients), [patients]);
-  const { entries, loading: journalLoading } = useSharedPatientJournal(id);
+  const { entries, loading: journalLoading, error: journalError, retry: retryJournal } = useSharedPatientJournal(id);
 
   const isMyPatient = !!patients.find(p => p.id === id);
   const label = id ? labels[id] : '—';
@@ -93,6 +94,13 @@ const ProviderPatientDetailPage: React.FC = () => {
 
           {journalLoading ? (
             <p className="text-sm text-muted-foreground">Loading shared reflections…</p>
+          ) : journalError ? (
+            <Card className="p-6" role="alert">
+              <p className="text-sm text-destructive">Could not load shared reflections. Please try again.</p>
+              <Button variant="outline" size="sm" className="mt-3" onClick={retryJournal}>
+                Try again
+              </Button>
+            </Card>
           ) : entries.length === 0 ? (
             <Card className="p-6 text-center">
               <div className="mx-auto w-10 h-10 rounded-full bg-sage-light flex items-center justify-center mb-2">

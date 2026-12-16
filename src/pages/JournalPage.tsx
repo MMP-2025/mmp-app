@@ -18,7 +18,7 @@ const JournalPage = () => {
   const [showGuestPrompt, setShowGuestPrompt] = useState(false);
   
   const { isGuest } = useAuth();
-  const { journalEntries, saveJournalEntry: saveEntry, shareJournalEntry } = useJournalEntries();
+  const { journalEntries, saveJournalEntry: saveEntry, shareJournalEntry, unshareJournalEntry } = useJournalEntries();
   const { journalPrompts } = useJournalPromptData();
   const { trackJournalEntry, trackAction } = useAnalytics();
   const { showSuccess, showWarning, showInfo } = useToastService();
