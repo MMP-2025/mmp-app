@@ -16,4 +16,5 @@
 
 - [x] Base answered state on patient replies, not read status; handle save failures on both reply paths.
 - [x] Keep provider reads audited; add visible load failures and manual refresh.
-- [ ] Run focused automated tests and preview checks without signed-in accounts.
+- [x] Run seven focused automated tests, typecheck, build check, and signed-out preview check.
+- [ ] Verify the complete patient-to-provider flow with signed-in disposable accounts (requires test sessions).
