@@ -1,5 +1,5 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useJournalEntries } from './useJournalEntries';
 
 const mocks = vi.hoisted(() => ({
@@ -9,11 +9,12 @@ const mocks = vi.hoisted(() => ({
   order: vi.fn(),
   update: vi.fn(),
   single: vi.fn(),
+  auth: { user: { id: 'patient-1' }, isGuest: false },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
 vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ user: { id: 'patient-1' }, isGuest: false }),
+  useAuth: () => mocks.auth,
 }));
 
 const databaseEntry = {
@@ -29,6 +30,8 @@ const databaseEntry = {
 describe('useJournalEntries sharing', () => {
   let firstUpdateEq: ReturnType<typeof vi.fn>;
   let secondUpdateEq: ReturnType<typeof vi.fn>;
+
+  afterEach(cleanup);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -65,7 +68,9 @@ describe('useJournalEntries sharing', () => {
     const { result } = renderHook(() => useJournalEntries());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    await expect(result.current.unshareJournalEntry('entry-1')).rejects.toEqual({ message: 'Update rejected' });
+    await act(async () => {
+      await expect(result.current.unshareJournalEntry('entry-1')).rejects.toEqual({ message: 'Update rejected' });
+    });
     expect(result.current.journalEntries[0].sharedWithProvider).toBe(true);
   });
 
