@@ -21,6 +21,7 @@
 
 # Journal sharing fix
 
-- [ ] Show provider shared-journal retrieval failures and support retry through the existing audited function.
-- [ ] Allow patients to share and unshare individual entries using the approved narrow trigger-function change.
-- [ ] Run focused journal-sharing tests and report signed-in limitations.
+- [x] Show provider shared-journal retrieval failures and support retry through the existing audited function.
+- [x] Allow patients to share and unshare individual entries using the approved narrow trigger-function change.
+- [x] Run eight focused journal-sharing tests, typecheck, and guest-browser smoke check.
+- [ ] Verify live patient share/unshare and provider retrieval with signed-in disposable accounts (requires test sessions).
